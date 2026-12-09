@@ -1,12 +1,11 @@
-import React from 'react'
-import RegisterPage from './pages/RegisterPage'
-
+import React from "react";
+import RegisterPage from "./pages/RegisterPage";
+import { useState } from "react";
+import LoginPage from "./pages/LoginPages";
 const App = () => {
-  return (
-    <div>
-      <RegisterPage/>
-    </div>
-  )
-}
+  const [checkRegister, setCheckRegister] = useState(false);
 
-export default App
+  return <div>{checkRegister ? <RegisterPage /> : <LoginPage />}</div>;
+};
+
+export default App;
