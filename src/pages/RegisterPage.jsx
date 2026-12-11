@@ -257,7 +257,7 @@ const RegisterPage = () => {
           <p className="text-center text-sm text-gray-400 mt-8">
             Already have an account?{" "}
             <Link
-              to="/login"
+              to="/"
               className="text-purple-400 font-semibold hover:text-purple-300 transition"
             >
               Login
