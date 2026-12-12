@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router";
+import { useForm } from "react-hook-form";
 import {
   User,
   Mail,
@@ -15,7 +16,17 @@ import {
 
 const RegisterPage = () => {
   const [showPassword, setShowPassword] = useState(false);
+  let {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({ mode: "onChange" });
 
+  let onFormSubmit = (data) => {
+    console.log("RegisteredUser->", data);
+    reset();
+  };
   return (
     <div className="min-h-screen bg-[#09090F] text-white overflow-hidden">
       {/* Branding Header */}
@@ -137,7 +148,7 @@ const RegisterPage = () => {
           </div>
 
           {/* Registration Form */}
-          <form className="space-y-5">
+          <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-5">
             {/* Full Name */}
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">
@@ -151,11 +162,16 @@ const RegisterPage = () => {
                 />
 
                 <input
+                  {...register("name", {
+                    required: "Name is required.",
+                  })}
                   type="text"
                   placeholder="Enter your full name"
-                  required
                   className="w-full bg-[#171520] border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white text-sm placeholder:text-gray-600 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 transition"
                 />
+                {errors.name && (
+                  <p className="text-sm text-red-600">{errors.name.message}</p>
+                )}
               </div>
             </div>
 
@@ -172,11 +188,20 @@ const RegisterPage = () => {
                 />
 
                 <input
+                  {...register("email", {
+                    required: "Email is required.",
+                    pattern: {
+                      value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                      message: "Please enter a valid email.",
+                    },
+                  })}
                   type="email"
                   placeholder="you@example.com"
-                  required
                   className="w-full bg-[#171520] border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white text-sm placeholder:text-gray-600 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 transition"
                 />
+                {errors.email && (
+                  <p className="text-sm text-red-600">{errors.email.message}</p>
+                )}
               </div>
             </div>
 
@@ -193,11 +218,23 @@ const RegisterPage = () => {
                 />
 
                 <input
+                  {...register("password", {
+                    required: "Password is required.",
+                    pattern: {
+                      value: /^.{8,}$/,
+                      message:
+                        "Password must be 8+ characters.",
+                    },
+                  })}
                   type={showPassword ? "text" : "password"}
                   placeholder="Create a strong password"
-                  required
                   className="w-full bg-[#171520] border border-white/10 rounded-xl py-4 pl-12 pr-12 text-white text-sm placeholder:text-gray-600 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 transition"
                 />
+                {errors.password && (
+                  <p className="text-sm text-red-600">
+                    {errors.password.message}
+                  </p>
+                )}
 
                 <button
                   type="button"
@@ -214,7 +251,6 @@ const RegisterPage = () => {
               <input
                 type="checkbox"
                 id="terms"
-                required
                 className="mt-1 accent-purple-500 w-4 h-4 cursor-pointer"
               />
 

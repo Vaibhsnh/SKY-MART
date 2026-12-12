@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import AuthLayout from "../layouts/AuthLayout";
 import LoginPage from "../pages/LoginPages";
 import RegisterPage from "../pages/RegisterPage";
+import MainLayout from "../layouts/MainLayout";
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
@@ -20,6 +21,10 @@ const AppRoutes = () => {
         }
       ]
     },
+    {
+        path:"/trendora",
+        element:<MainLayout/>
+    }
   ]);
 
   return <RouterProvider router={router} />;
