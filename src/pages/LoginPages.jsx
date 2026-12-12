@@ -11,13 +11,23 @@ import {
   Headset,
   Sparkles,
 } from "lucide-react";
+import { useForm } from "react-hook-form";
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
+  let {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm({mode:onchange});
+  let formSubmit = (data) => {
+    console.log("LoginedUser->", data);
+    reset();
+  };
 
   return (
     <div className="min-h-screen bg-[#09090F] text-white overflow-hidden">
-
       {/* Branding */}
       <div className="absolute top-0 left-0 w-full px-6 sm:px-10 lg:px-14 py-6 z-20">
         <Link to="/" className="text-2xl md:text-3xl font-black tracking-tight">
@@ -27,10 +37,8 @@ const LoginPage = () => {
 
       {/* Main Section */}
       <main className="relative min-h-screen max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 items-center gap-12 px-5 sm:px-10 lg:px-14 pt-28 pb-12">
-
         {/* Left Hero Section */}
         <section className="relative min-h-[450px] lg:min-h-[650px] flex flex-col justify-end rounded-3xl overflow-hidden p-8 sm:p-12">
-
           {/* Background Image */}
           <img
             src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1200&q=85"
@@ -50,7 +58,6 @@ const LoginPage = () => {
 
           {/* Hero Content */}
           <div className="relative z-10">
-
             <p className="text-purple-300 uppercase tracking-[4px] text-xs sm:text-sm font-semibold mb-5">
               Your style. Your identity.
             </p>
@@ -64,13 +71,12 @@ const LoginPage = () => {
             </h1>
 
             <p className="text-gray-300 mt-6 max-w-md leading-7 text-sm sm:text-base">
-              Your favourite styles are waiting for you. Sign in and
-              continue exploring collections made to express who you are.
+              Your favourite styles are waiting for you. Sign in and continue
+              exploring collections made to express who you are.
             </p>
 
             {/* Benefits */}
             <div className="grid grid-cols-3 gap-4 mt-10 pt-7 border-t border-white/20">
-
               <div className="flex flex-col gap-3">
                 <Truck size={23} className="text-purple-400" />
                 <span className="text-xs sm:text-sm text-gray-300">
@@ -91,17 +97,14 @@ const LoginPage = () => {
                   24/7 Support
                 </span>
               </div>
-
             </div>
           </div>
         </section>
 
         {/* Right Login Section */}
         <section className="w-full max-w-xl mx-auto py-6 lg:py-0">
-
           {/* Heading */}
           <div className="mb-9">
-
             <div className="flex items-center gap-2 text-purple-400 text-sm font-semibold mb-4">
               <Sparkles size={16} />
               WELCOME BACK TO TRENDORA
@@ -114,12 +117,10 @@ const LoginPage = () => {
             <p className="text-gray-400 mt-3 text-sm sm:text-base">
               Enter your credentials to access your account.
             </p>
-
           </div>
 
           {/* Social Login */}
           <div className="grid grid-cols-2 gap-3 mb-7">
-
             <button
               type="button"
               className="flex items-center justify-center gap-3 border border-white/15 rounded-xl py-3.5 hover:bg-white/5 transition"
@@ -135,7 +136,6 @@ const LoginPage = () => {
               <span className="font-bold text-lg">A</span>
               <span className="text-sm font-medium">Apple</span>
             </button>
-
           </div>
 
           {/* Divider */}
@@ -148,8 +148,7 @@ const LoginPage = () => {
           </div>
 
           {/* Login Form */}
-          <form className="space-y-5">
-
+          <form onSubmit={handleSubmit(formSubmit)} className="space-y-5">
             {/* Email */}
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">
@@ -163,11 +162,22 @@ const LoginPage = () => {
                 />
 
                 <input
+                  {...register("email", {
+                    required: "Email is required.",
+                    pattern: {
+                      value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                      message: "Please enter a valid email.",
+                    },
+                  })}
                   type="email"
                   placeholder="you@example.com"
-                  required
                   className="w-full bg-[#171520] border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white text-sm placeholder:text-gray-600 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 transition"
                 />
+                {errors.email && (
+                  <p className="text-sm text-red-600">
+                    {errors.email.message}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -193,22 +203,30 @@ const LoginPage = () => {
                 />
 
                 <input
+                  {...register("password", {
+                    required: "Password is required.",
+                    pattern: {
+                      value: /^.{8,}$/,
+                      message:
+                        "Password must be 8+ characters.",
+                    },
+                  })}
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter your password"
-                  required
                   className="w-full bg-[#171520] border border-white/10 rounded-xl py-4 pl-12 pr-12 text-white text-sm placeholder:text-gray-600 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 transition"
                 />
+                {errors.password && (
+                  <p className="text-sm text-red-600">
+                    {errors.password.message}
+                  </p>
+                )}
 
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition"
                 >
-                  {showPassword ? (
-                    <EyeOff size={19} />
-                  ) : (
-                    <Eye size={19} />
-                  )}
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                 </button>
               </div>
             </div>
@@ -240,7 +258,6 @@ const LoginPage = () => {
                 className="group-hover:translate-x-1 transition-transform"
               />
             </button>
-
           </form>
 
           {/* Register Link */}
@@ -258,7 +275,6 @@ const LoginPage = () => {
           <p className="text-center text-xs text-gray-600 mt-10">
             © 2026 Trendora. All rights reserved.
           </p>
-
         </section>
       </main>
     </div>
