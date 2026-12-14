@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { Link } from "react-router";
 import { useForm } from "react-hook-form";
 import {
@@ -13,8 +13,10 @@ import {
   Headset,
   Sparkles,
 } from "lucide-react";
+import { Auth } from "../context/AuthContext";
 
 const RegisterPage = () => {
+  let { registeredUsers, setRegisteredUsers } = useContext(Auth);
   const [showPassword, setShowPassword] = useState(false);
   let {
     register,
@@ -25,6 +27,9 @@ const RegisterPage = () => {
 
   let onFormSubmit = (data) => {
     console.log("RegisteredUser->", data);
+    let users = [...registeredUsers, data];
+    setRegisteredUsers(users);
+    localStorage.setItem("registeredUsers", JSON.stringify(users));
     reset();
   };
   return (
@@ -222,8 +227,7 @@ const RegisterPage = () => {
                     required: "Password is required.",
                     pattern: {
                       value: /^.{8,}$/,
-                      message:
-                        "Password must be 8+ characters.",
+                      message: "Password must be 8+ characters.",
                     },
                   })}
                   type={showPassword ? "text" : "password"}
