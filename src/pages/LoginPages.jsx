@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { Link } from "react-router";
 import {
   Mail,
@@ -11,18 +11,23 @@ import {
   Headset,
   Sparkles,
 } from "lucide-react";
-import { useForm } from "react-hook-form";
+import { set, useForm } from "react-hook-form";
+import { Auth } from "../context/AuthContext";
 
 const LoginPage = () => {
+  let { loggedInUser, setLoggedInUser } = useContext(Auth);
   const [showPassword, setShowPassword] = useState(false);
   let {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm({mode:onchange});
+  } = useForm({ mode: onchange });
+
   let formSubmit = (data) => {
     console.log("LoginedUser->", data);
+    setLoggedInUser(data);
+    localStorage.setItem("loggedInUser", JSON.stringify(data));
     reset();
   };
 
@@ -174,9 +179,7 @@ const LoginPage = () => {
                   className="w-full bg-[#171520] border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white text-sm placeholder:text-gray-600 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 transition"
                 />
                 {errors.email && (
-                  <p className="text-sm text-red-600">
-                    {errors.email.message}
-                  </p>
+                  <p className="text-sm text-red-600">{errors.email.message}</p>
                 )}
               </div>
             </div>
@@ -207,8 +210,7 @@ const LoginPage = () => {
                     required: "Password is required.",
                     pattern: {
                       value: /^.{8,}$/,
-                      message:
-                        "Password must be 8+ characters.",
+                      message: "Password must be 8+ characters.",
                     },
                   })}
                   type={showPassword ? "text" : "password"}
