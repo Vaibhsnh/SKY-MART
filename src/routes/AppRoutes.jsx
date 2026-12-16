@@ -4,6 +4,7 @@ import AuthLayout from "../layouts/AuthLayout";
 import LoginPage from "../pages/LoginPages";
 import RegisterPage from "../pages/RegisterPage";
 import MainLayout from "../layouts/MainLayout";
+import ProtectedRoutes from "./ProtectedRoutes";
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
@@ -23,7 +24,13 @@ const AppRoutes = () => {
     },
     {
         path:"/trendora",
-        element:<MainLayout/>
+        element:<ProtectedRoutes/>,
+        children:[
+          {
+            path:"",
+            element:<MainLayout/>
+          }
+        ]
     }
   ]);
 
