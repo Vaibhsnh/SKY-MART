@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import {
   Mail,
   Lock,
@@ -13,21 +13,35 @@ import {
 } from "lucide-react";
 import { set, useForm } from "react-hook-form";
 import { Auth } from "../context/AuthContext";
+import { toast } from "react-toastify";
 
 const LoginPage = () => {
-  let { loggedInUser, setLoggedInUser } = useContext(Auth);
+  let { setLoggedInUser, registeredUsers } = useContext(Auth);
   const [showPassword, setShowPassword] = useState(false);
+  let navigate = useNavigate();
   let {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm({ mode: onchange });
+  } = useForm({ mode: "onChange" });
 
   let formSubmit = (data) => {
-    console.log("LoginedUser->", data);
-    setLoggedInUser(data);
-    localStorage.setItem("loggedInUser", JSON.stringify(data));
+    let user = registeredUsers.find((val) => {
+      return val.email === data.email && val.password === data.password;
+    });
+
+    if (!user) {
+      toast.error("Invalid Credentials");
+      reset();
+      return;
+    }
+
+    console.log("LoginedUser->", user);
+    setLoggedInUser(user);
+    localStorage.setItem("loggedInUser", JSON.stringify(user));
+    toast.success("LoggedIn Successfully");
+    navigate("/trendora");
     reset();
   };
 

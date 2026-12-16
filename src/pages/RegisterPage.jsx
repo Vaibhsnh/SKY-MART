@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 import {
   User,
@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Auth } from "../context/AuthContext";
+import { toast } from "react-toastify";
 
 const RegisterPage = () => {
   let { registeredUsers, setRegisteredUsers } = useContext(Auth);
@@ -25,11 +26,14 @@ const RegisterPage = () => {
     formState: { errors },
   } = useForm({ mode: "onChange" });
 
+  let navigate = useNavigate();
   let onFormSubmit = (data) => {
     console.log("RegisteredUser->", data);
     let users = [...registeredUsers, data];
     setRegisteredUsers(users);
     localStorage.setItem("registeredUsers", JSON.stringify(users));
+    toast.success("User Registered Successfully. Please Login.");
+    navigate("/");
     reset();
   };
   return (
