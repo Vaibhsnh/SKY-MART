@@ -6,6 +6,8 @@ import RegisterPage from "../pages/RegisterPage";
 import MainLayout from "../layouts/MainLayout";
 import ProtectedRoutes from "./ProtectedRoutes";
 import PublicRoute from "./PublicRoute";
+import HomePage from "../pages/HomePage";
+import ProductsPage from "../pages/ProductsPage";
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
@@ -30,6 +32,16 @@ const AppRoutes = () => {
         {
           path: "",
           element: <MainLayout />,
+          children:[
+            {
+              path:"",
+              element:<HomePage/>
+            },
+            {
+              path:"/trendora/products",
+              element:<ProductsPage/>
+            }
+          ]
         },
       ],
     },
