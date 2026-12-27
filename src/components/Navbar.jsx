@@ -10,9 +10,9 @@ import {
 import { Link, NavLink } from "react-router";
 
 const navLinks = [
-  { name: "Men", path: "/men" },
-  { name: "Women", path: "/women" },
-  { name: "Collections", path: "/collections" },
+  { name: "Men", path: "/trendora/men" },
+  { name: "Women", path: "/trendora/women" },
+  { name: "Collections", path: "/trendora/collections" },
 ];
 
 const Navbar = () => {

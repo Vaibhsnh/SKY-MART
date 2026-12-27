@@ -1,13 +1,14 @@
 import React from "react";
 import { createBrowserRouter, RouterProvider } from "react-router";
-import AuthLayout from "../layouts/AuthLayout";
 import LoginPage from "../pages/LoginPages";
 import RegisterPage from "../pages/RegisterPage";
 import MainLayout from "../layouts/MainLayout";
 import ProtectedRoutes from "./ProtectedRoutes";
 import PublicRoute from "./PublicRoute";
-import HomePage from "../pages/HomePage";
-import ProductsPage from "../pages/ProductsPage";
+import HomePage from "../components/HomePage";
+import MensPage from "../pages/MensPage";
+import WomenPage from "../pages/WomenPage";
+import CollectionsPage from "../pages/CollectionsPage";
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
@@ -32,16 +33,24 @@ const AppRoutes = () => {
         {
           path: "",
           element: <MainLayout />,
-          children:[
+          children: [
             {
-              path:"",
-              element:<HomePage/>
+              path: "",
+              element: <HomePage />,
             },
             {
-              path:"/trendora/products",
-              element:<ProductsPage/>
-            }
-          ]
+              path: "/trendora/men",
+              element: <MensPage />,
+            },
+            {
+              path: "/trendora/women",
+              element: <WomenPage />,
+            },
+            {
+              path: "/trendora/collections",
+              element: <CollectionsPage />,
+            },
+          ],
         },
       ],
     },
