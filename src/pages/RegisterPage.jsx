@@ -12,7 +12,8 @@ import {
   Headset,
   Sparkles,
 } from "lucide-react";
-import { loginRegisterAuthHook } from "../hooks/LoginRegisterAuthHook";
+import { loginRegisterAuthHook } from "../hooks/loginRegisterAuthHook";
+
 
 const RegisterPage = () => {
   const [showPassword, setShowPassword] = useState(false);

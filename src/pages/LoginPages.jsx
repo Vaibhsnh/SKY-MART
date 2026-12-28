@@ -10,7 +10,7 @@ import {
   Headset,
   Sparkles,
 } from "lucide-react";
-import { loginRegisterAuthHook } from "../hooks/LoginRegisterAuthHook";
+import { loginRegisterAuthHook } from "../hooks/loginRegisterAuthHook";
 import { Link } from "react-router";
 
 const LoginPage = () => {
