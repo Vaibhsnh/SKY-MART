@@ -1,6 +1,5 @@
-import React, { useContext, useState } from "react";
-import { Link, useNavigate } from "react-router";
-import { useForm } from "react-hook-form";
+import React, { useState } from "react";
+import { Link } from "react-router";
 import {
   User,
   Mail,
@@ -13,29 +12,13 @@ import {
   Headset,
   Sparkles,
 } from "lucide-react";
-import { Auth } from "../context/AuthContext";
-import { toast } from "react-toastify";
+import { loginRegisterAuthHook } from "../hooks/LoginRegisterAuthHook";
 
 const RegisterPage = () => {
-  let { registeredUsers, setRegisteredUsers } = useContext(Auth);
   const [showPassword, setShowPassword] = useState(false);
-  let {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm({ mode: "onChange" });
+  let { register, errors, handleSubmit, onRegisterFormSubmit } =
+    loginRegisterAuthHook();
 
-  let navigate = useNavigate();
-  let onFormSubmit = (data) => {
-    console.log("RegisteredUser->", data);
-    let users = [...registeredUsers, data];
-    setRegisteredUsers(users);
-    localStorage.setItem("registeredUsers", JSON.stringify(users));
-    toast.success("User Registered Successfully. Please Login.");
-    navigate("/");
-    reset();
-  };
   return (
     <div className="min-h-screen bg-[#09090F] text-white overflow-hidden">
       {/* Branding Header */}
@@ -157,7 +140,10 @@ const RegisterPage = () => {
           </div>
 
           {/* Registration Form */}
-          <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-5">
+          <form
+            onSubmit={handleSubmit(onRegisterFormSubmit)}
+            className="space-y-5"
+          >
             {/* Full Name */}
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">

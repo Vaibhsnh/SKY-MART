@@ -1,5 +1,4 @@
-import React, { useContext, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import React, { useState } from "react";
 import {
   Mail,
   Lock,
@@ -11,39 +10,12 @@ import {
   Headset,
   Sparkles,
 } from "lucide-react";
-import { set, useForm } from "react-hook-form";
-import { Auth } from "../context/AuthContext";
-import { toast } from "react-toastify";
+import { loginRegisterAuthHook } from "../hooks/LoginRegisterAuthHook";
+import { Link } from "react-router";
 
 const LoginPage = () => {
-  let { setLoggedInUser, registeredUsers } = useContext(Auth);
   const [showPassword, setShowPassword] = useState(false);
-  let navigate = useNavigate();
-  let {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm({ mode: "onChange" });
-
-  let formSubmit = (data) => {
-    let user = registeredUsers.find((val) => {
-      return val.email === data.email && val.password === data.password;
-    });
-
-    if (!user) {
-      toast.error("Invalid Credentials");
-      reset();
-      return;
-    }
-
-    console.log("LoginedUser->", user);
-    setLoggedInUser(user);
-    localStorage.setItem("loggedInUser", JSON.stringify(user));
-    toast.success("LoggedIn Successfully");
-    navigate("/trendora");
-    reset();
-  };
+let {register, handleSubmit, onLoginFormSubmit, errors} = loginRegisterAuthHook();
 
   return (
     <div className="min-h-screen bg-[#09090F] text-white overflow-hidden">
@@ -167,7 +139,7 @@ const LoginPage = () => {
           </div>
 
           {/* Login Form */}
-          <form onSubmit={handleSubmit(formSubmit)} className="space-y-5">
+          <form onSubmit={handleSubmit(onLoginFormSubmit)} className="space-y-5">
             {/* Email */}
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">
