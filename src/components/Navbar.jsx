@@ -60,7 +60,7 @@ const Navbar = () => {
           </Link>
 
           <Link
-            to="/login"
+            to="/trendora/myaccount"
             aria-label="Account"
             className="transition-opacity hover:opacity-60"
           >
@@ -138,7 +138,7 @@ const Navbar = () => {
             </Link>
 
             <Link
-              to="/login"
+              to="/trendora/myaccount"
               aria-label="Account"
               onClick={() => setIsMenuOpen(false)}
             >

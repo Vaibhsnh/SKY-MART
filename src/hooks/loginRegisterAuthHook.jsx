@@ -5,7 +5,8 @@ import { Auth } from "../context/AuthContext";
 import { toast } from "react-toastify";
 
 export const loginRegisterAuthHook = () => {
-  let { setLoggedInUser, registeredUsers, setRegisteredUsers } = useContext(Auth);
+  let { loggedInUser, setLoggedInUser, registeredUsers, setRegisteredUsers } =
+    useContext(Auth);
   let navigate = useNavigate();
   let {
     register,
@@ -42,6 +43,13 @@ export const loginRegisterAuthHook = () => {
     navigate("/");
     reset();
   };
+
+  let onLogout = () => {
+    localStorage.removeItem("loggedInUser");
+    setLoggedInUser(null);
+    navigate("/");
+  };
+  
   return {
     navigate,
     register,
@@ -50,5 +58,6 @@ export const loginRegisterAuthHook = () => {
     errors,
     onLoginFormSubmit,
     onRegisterFormSubmit,
+    onLogout,
   };
 };
