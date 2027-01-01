@@ -61,7 +61,7 @@ const Navbar = () => {
 
         {/* Mobile Actions */}
         <div className="flex items-center gap-5 text-white md:hidden">
-          <Link to="/cart" aria-label="Shopping cart">
+          <Link to="/trendora/mycart" aria-label="Shopping cart">
             <ShoppingBag size={20} strokeWidth={1.5} />
           </Link>
 
