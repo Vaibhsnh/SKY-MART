@@ -42,7 +42,7 @@ const MenPageUI = ({
       <section className="relative min-h-[600px] overflow-hidden sm:min-h-[680px]">
 
         <img
-          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=90&w=2200"
+          src="https://plus.unsplash.com/premium_photo-1706806943506-ab5ab9f6b45a?q=80&w=1112&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
           alt="Trendora men's fashion campaign"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />

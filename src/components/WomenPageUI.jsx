@@ -45,7 +45,7 @@ const WomenPageUI = ({
       <section className="relative min-h-[650px] md:min-h-[780px] flex items-center overflow-hidden">
 
         <img
-          src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=85&w=2000&auto=format&fit=crop"
+          src="https://images.unsplash.com/photo-1627292441194-0280c19e74e4?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
           alt="Women's fashion editorial"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />

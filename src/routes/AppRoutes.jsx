@@ -10,6 +10,7 @@ import MensPage from "../pages/MensPage";
 import WomenPage from "../pages/WomenPage";
 import CollectionsPage from "../pages/CollectionsPage";
 import UserAccountUI from "../components/UserAccountUI";
+import MyCartUI from "../components/MyCartUI";
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
@@ -54,6 +55,10 @@ const AppRoutes = () => {
             {
               path: "/trendora/myaccount",
               element: <UserAccountUI />,
+            },
+             {
+              path: "/trendora/mycart",
+              element: <MyCartUI />,
             },
           ],
         },

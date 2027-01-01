@@ -1,12 +1,5 @@
-
 import { useState } from "react";
-import {
-  Search,
-  UserRound,
-  ShoppingBag,
-  Menu,
-  X,
-} from "lucide-react";
+import { UserRound, ShoppingBag, Menu, X } from "lucide-react";
 import { Link, NavLink } from "react-router";
 
 const navLinks = [
@@ -26,7 +19,6 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#090909]">
       <nav className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
-
         {/* Logo */}
         <Link
           to="/"
@@ -38,11 +30,7 @@ const Navbar = () => {
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-10 md:flex">
           {navLinks.map((link) => (
-            <NavLink
-              key={link.name}
-              to={link.path}
-              className={navLinkStyle}
-            >
+            <NavLink key={link.name} to={link.path} className={navLinkStyle}>
               {link.name}
             </NavLink>
           ))}
@@ -50,15 +38,6 @@ const Navbar = () => {
 
         {/* Desktop Actions */}
         <div className="hidden items-center gap-6 text-white md:flex">
-
-          <Link
-            to="/search"
-            aria-label="Search"
-            className="transition-opacity hover:opacity-60"
-          >
-            <Search size={20} strokeWidth={1.5} />
-          </Link>
-
           <Link
             to="/trendora/myaccount"
             aria-label="Account"
@@ -68,7 +47,7 @@ const Navbar = () => {
           </Link>
 
           <Link
-            to="/cart"
+            to="/trendora/mycart"
             aria-label="Shopping cart"
             className="relative transition-opacity hover:opacity-60"
           >
@@ -82,7 +61,6 @@ const Navbar = () => {
 
         {/* Mobile Actions */}
         <div className="flex items-center gap-5 text-white md:hidden">
-
           <Link to="/cart" aria-label="Shopping cart">
             <ShoppingBag size={20} strokeWidth={1.5} />
           </Link>
@@ -98,7 +76,6 @@ const Navbar = () => {
               <Menu size={22} strokeWidth={1.5} />
             )}
           </button>
-
         </div>
       </nav>
 
@@ -111,7 +88,6 @@ const Navbar = () => {
         }`}
       >
         <div className="flex flex-col px-6 py-5">
-
           {navLinks.map((link) => (
             <NavLink
               key={link.name}
@@ -128,15 +104,6 @@ const Navbar = () => {
           ))}
 
           <div className="flex items-center gap-7 pt-5 text-white/70">
-
-            <Link
-              to="/search"
-              aria-label="Search"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <Search size={20} />
-            </Link>
-
             <Link
               to="/trendora/myaccount"
               aria-label="Account"
@@ -144,7 +111,6 @@ const Navbar = () => {
             >
               <UserRound size={20} />
             </Link>
-
           </div>
         </div>
       </div>
